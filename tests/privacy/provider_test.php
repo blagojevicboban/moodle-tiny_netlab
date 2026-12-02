@@ -34,7 +34,7 @@ use core_privacy\tests\provider_testcase;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tiny_netlab\privacy\provider
  */
-final class privacy_provider_test extends provider_testcase {
+final class provider_test extends provider_testcase {
     /**
      * Test that the null provider returns the expected reason key.
      */
