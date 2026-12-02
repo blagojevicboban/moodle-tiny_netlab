@@ -18,7 +18,7 @@
  * Strings for component 'tiny_netlab', language 'sr_lt'.
  *
  * @package    tiny_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,6 +27,13 @@ defined('MOODLE_INTERNAL') || die();
 $string['buttontitle'] = 'Ubaci NetLab mrežnu topologiju';
 $string['dialogtitle'] = 'NetLab kreator mrežne topologije';
 $string['insert'] = 'Ubaci topologiju';
+$string['menuitem'] = 'NetLab mrežna topologija';
+$string['mountfailed'] = 'Nije moguće učitati NetLab kreator topologije. Proverite da li je filter_netlab omogućen.';
+$string['netlab:viewplugin'] = 'Korišćenje NetLab kreatora topologije u TinyMCE uređivaču';
+$string['placeholder'] = 'NetLab topologija ({$a} uređaja)';
 $string['pluginname'] = 'Tiny NetLab simulator mreža';
 $string['privacy:metadata'] = 'Dodatak Tiny NetLab ne čuva nikakve lične podatke.';
 $string['readonly'] = 'Zaključaj izmenu topologije za učenike (samo simulacija)';
+$string['topologytoolarge'] = 'JSON topologije premašuje maksimalnu dozvoljenu veličinu ({$a} KB).';
+$string['update'] = 'Ažuriraj topologiju';
+$string['workspacearia'] = 'NetLab interaktivni radni prostor za izradu topologije';

@@ -14,86 +14,37 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * TinyMCE plugin registration for tiny_netlab.
+ * TinyMCE plugin entry point for tiny_netlab.
  *
  * @module     tiny_netlab/plugin
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 import {getTinyMCE} from 'editor_tiny/loader';
 import {getPluginMetadata} from 'editor_tiny/utils';
-import ModalSaveCancel from 'core/modal_save_cancel';
-import ModalEvents from 'core/modal_events';
-import Templates from 'core/templates';
-import {get_string as getString} from 'core/str';
-import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
-
-const COMPONENT = 'tiny_netlab';
-const BUTTON_NAME = 'tiny_netlab';
+import {component, pluginName} from './common';
+import * as Configuration from './configuration';
+import {getSetup} from './commands';
 
 /**
- * Open the visual NetLab Topology Builder modal and insert the configured topology into TinyMCE.
+ * Initialize the tiny_netlab plugin.
  *
- * @param {object} editor TinyMCE editor instance
+ * @returns {Promise<Array>}
  */
-async function openNetLabDialog(editor) {
-    const [title, insertLabel, readonlyLabel] = await Promise.all([
-        getString('dialogtitle', COMPONENT),
-        getString('insert', COMPONENT),
-        getString('readonly', COMPONENT),
+const init = async() => {
+    const [tinyMCE, setup, pluginMetadata] = await Promise.all([
+        getTinyMCE(),
+        getSetup(),
+        getPluginMetadata(component, pluginName),
     ]);
 
-    const bodyHtml = await Templates.render('tiny_netlab/dialog', {readonlylabel: readonlyLabel});
-    const modal = await ModalSaveCancel.create({
-        title,
-        body: bodyHtml,
-        large: true,
-        removeOnClose: true,
-    });
-    modal.setSaveButtonText(insertLabel);
-
-    let workspace = null;
-    modal.getRoot().on(ModalEvents.shown, () => {
-        const mount = modal.getBody()[0].querySelector('.tiny-netlab-builder-mount');
-        if (mount) {
-            workspace = new NetLabWorkspace(mount, {preset: 'router_on_a_stick', showPresets: true});
-        }
+    tinyMCE.PluginManager.add(pluginName, (editor) => {
+        setup(editor);
+        return pluginMetadata;
     });
 
-    modal.getRoot().on(ModalEvents.save, () => {
-        if (!workspace) {
-            return;
-        }
-        const json = workspace.getTopologyJSON();
-        const readOnly = modal.getBody()[0].querySelector('#tiny-netlab-readonly')?.checked ? '1' : '0';
-        const encoded = JSON.stringify(json).replace(/'/g, '&#39;');
-        const attrs = `class="netlab-embed" data-netlab="1" data-readonly="${readOnly}"`
-            + ` data-show-presets="0" data-topology='${encoded}'`;
-        editor.insertContent(`<div ${attrs}><p>NetLab Topology (${json.devices.length} devices)</p></div><p></p>`);
-    });
+    return [pluginName, Configuration];
+};
 
-    modal.show();
-}
-
-export default new Promise((resolve, reject) => {
-    Promise.all([getTinyMCE(), getPluginMetadata(COMPONENT, `${COMPONENT}/plugin`)])
-        .then(([tinyMCE, pluginMetadata]) => {
-            tinyMCE.PluginManager.add(`${COMPONENT}/plugin`, (editor) => {
-                editor.ui.registry.addButton(BUTTON_NAME, {
-                    icon: 'network',
-                    tooltip: 'NetLab Network Topology',
-                    onAction: () => openNetLabDialog(editor),
-                });
-                editor.ui.registry.addMenuItem(BUTTON_NAME, {
-                    icon: 'network',
-                    text: 'NetLab Network Topology',
-                    onAction: () => openNetLabDialog(editor),
-                });
-                return pluginMetadata;
-            });
-            resolve([`${COMPONENT}/plugin`, {}]);
-            return null;
-        })
-        .catch(reject);
-});
+export default init();

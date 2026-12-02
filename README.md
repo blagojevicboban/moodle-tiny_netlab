@@ -1,23 +1,41 @@
-# Tiny NetLab (Moodle TinyMCE Editor Plugin)
+# Tiny NetLab Network Simulator (`tiny_netlab`)
 
 [![Moodle Plugin CI](https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml/badge.svg)](https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml)
-[![Moodle](https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg)](https://moodle.org)
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-purple.svg)](https://php.net)
-[![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+![Moodle 4.5 - 5.3](https://img.shields.io/badge/Moodle-4.5%20--%205.3-orange)
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777bb4)
+![License GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue)
 
-**Tiny NetLab** (`tiny_netlab`) adds a visual **Network Topology Builder** button to Moodle's TinyMCE editor so teachers can embed interactive computer networking simulations directly into Pages, Books, Lessons, and Forums without writing HTML.
+TinyMCE editor plugin for embedding and editing interactive **NetLab** computer network topologies directly inside Moodle Pages, Books, Labels, Assignments, and Quizzes. Zero student installation required — runs 100% client-side via `filter_netlab`.
 
-- Live demo: [https://demo.codelabedu.com/](https://demo.codelabedu.com/) · Portal: [https://codelabedu.com/](https://codelabedu.com/)
-- Documentation: [Teacher Guide (EN)](docs/TEACHER_GUIDE.md) · [Priručnik za nastavnike (SR)](docs/PRIRUCNIK_ZA_NASTAVNIKE.md)
+**Live demo:** https://demo.codelabedu.com
 
 ## Features
-- One-click modal builder with **14 built-in routing, switching, VLSM, and troubleshooting presets**.
-- Optional **Lock topology editing for students** switch for guided Simulation Mode walkthroughs.
-- GDPR-compliant Null Privacy Provider.
 
-## Requirements & Companion Plugins
-- Requires [`moodle-filter_netlab`](https://github.com/blagojevicboban/moodle-filter_netlab) (must be installed and enabled).
-- Pairs with [`moodle-qtype_netlab`](https://github.com/blagojevicboban/moodle-qtype_netlab) for auto-graded Moodle Quizzes.
+| Feature | Description |
+|---|---|
+| Visual Topology Builder | Opens the full NetLab workspace modal inside TinyMCE with all 22 CCNA presets |
+| Double-click Editing | Double-click any existing `.netlab-embed` placeholder in TinyMCE to edit its topology or read-only mode |
+| Read-only Lock | Option to lock topology editing for students (simulation & CLI exploration only) |
+| Capability Gating | Controlled by `tiny/netlab:viewplugin` (enabled for teachers/managers, hidden from students by default) |
+| Safe Serialization | Escapes all 5 HTML attribute special characters and enforces a 512 KB topology size limit |
+| Localization | English, Serbian Latin (`sr_lt`), and Serbian Cyrillic (`sr_cr`) |
+
+## Requirements & Installation
+
+- Moodle 4.5 to 5.3, PHP 8.2+
+- Required dependency: [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab)
+- Install into `lib/editor/tiny/plugins/netlab` and enable `filter_netlab` under *Site administration > Plugins > Filters > Manage filters*.
+
+## Limitations
+
+Moodle's HTML purifier strips `data-*` attributes from content authored without `noclean` / `trusttext` (for example, standard student forum posts). Embed NetLab topologies in teacher-authored activities such as Pages, Books, Labels, Lesson pages, Assignments, and Quizzes.
+
+## The NetLab Plugin Family
+
+- [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab) — Client-side network simulator engine, IOS CLI, 22 CCNA presets, and grading engine.
+- **tiny_netlab** (this plugin) — TinyMCE toolbar/menu integration for inserting and editing NetLab topologies.
+- [qtype_netlab](https://github.com/blagojevicboban/moodle-qtype_netlab) — Auto-graded network lab question type with server-side verification and visual test builder.
 
 ## License
-GNU GPL v3 or later.
+
+GNU GPL v3 or later. Copyright 2026 Boban Blagojević.

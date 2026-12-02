@@ -1,6 +1,22 @@
-<p><strong>Tiny NetLab</strong> adds a visual network topology builder button to Moodle's TinyMCE editor, allowing teachers to embed interactive computer networking laboratories anywhere in courses (Pages, Books, Lessons, Forums).</p>
+<p>Embed and edit interactive <strong>NetLab</strong> computer network topologies directly inside Moodle's TinyMCE editor — zero student installation required.</p>
+<p><strong>Live demo:</strong> <a href="https://demo.codelabedu.com">https://demo.codelabedu.com</a></p>
+<p><strong>What's New in v0.4.0</strong></p>
 <ul>
-  <li>Includes ready-to-use routing and switching lab presets (LAN, VLAN + Router-on-a-Stick, STP, OSPFv2, DHCP Relay + DNS + HTTP + ACL, Troubleshooting).</li>
-  <li>Supports locking topologies into simulation-only mode for guided walkthroughs.</li>
-  <li>Requires <strong>filter_netlab</strong>.</li>
+<li><strong>Custom SVG icon:</strong> Dedicated network icon registered in TinyMCE toolbar and Insert menu.</li>
+<li><strong>Double-click editing:</strong> Double-click any embedded NetLab topology in TinyMCE to modify devices, cables, configs, or read-only mode.</li>
+<li><strong>Capability control:</strong> Controlled by <code>tiny/netlab:viewplugin</code> (teachers and managers by default; hidden from students).</li>
+<li><strong>Security and localization:</strong> Full HTML attribute escaping, 512 KB topology size limit, and complete English, Serbian Latin, and Serbian Cyrillic strings.</li>
 </ul>
+<p><strong>Key Features</strong></p>
+<ul>
+<li><strong>22 CCNA presets:</strong> Insert ready-to-use labs covering VLANs, Router-on-a-Stick, STP, OSPF, EIGRP, RIPv2, eBGP, NAT/PAT, ACLs, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security, GRE, and Packet Sniffer.</li>
+<li><strong>Read-only simulation mode:</strong> Optionally lock topology edits for students so they focus on CLI configuration and packet simulation.</li>
+</ul>
+<p><strong>The NetLab Plugin Family</strong></p>
+<ul>
+<li><strong>NetLab Network Simulator Filter</strong> (<code>filter_netlab</code>) — Core simulator engine, IOS CLI, and workspace.</li>
+<li><strong>Tiny NetLab Network Simulator</strong> (<code>tiny_netlab</code>, this plugin) — TinyMCE editor integration.</li>
+<li><strong>NetLab Network Simulation Question Type</strong> (<code>qtype_netlab</code>) — Auto-graded network lab questions.</li>
+</ul>
+<p><strong>Requirements</strong></p>
+<p>Moodle 4.5 to 5.3, PHP 8.2+, and <code>filter_netlab</code> installed and enabled. Note: Moodle's HTML cleaner strips <code>data-*</code> attributes in untrusted student forum posts; embed topologies in teacher-authored activities (Pages, Books, Labels, Assignments, Quizzes).</p>

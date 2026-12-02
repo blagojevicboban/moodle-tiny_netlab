@@ -18,7 +18,7 @@
  * Tiny NetLab plugin info.
  *
  * @package    tiny_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -35,7 +35,7 @@ use editor_tiny\plugin_with_menuitems;
  * Tiny NetLab plugin info class.
  *
  * @package    tiny_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class plugininfo extends plugin implements plugin_with_buttons, plugin_with_configuration, plugin_with_menuitems {
@@ -49,7 +49,7 @@ class plugininfo extends plugin implements plugin_with_buttons, plugin_with_conf
      * @return bool
      */
     public static function is_enabled(context $context, array $options, array $fpoptions, ?editor $editor = null): bool {
-        return true;
+        return has_capability('tiny/netlab:viewplugin', $context);
     }
 
     /**

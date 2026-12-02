@@ -18,7 +18,7 @@
  * Privacy provider for tiny_netlab.
  *
  * @package    tiny_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -28,7 +28,7 @@ namespace tiny_netlab\privacy;
  * Privacy provider: tiny_netlab stores no personal data.
  *
  * @package    tiny_netlab
- * @copyright  2026 Boban Blagojevic
+ * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {

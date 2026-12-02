@@ -21,13 +21,16 @@
 
     Example context (json):
     {
-        "readonlylabel": "Lock topology editing for students"
+        "readonlylabel": "Lock topology editing for students (simulation only)",
+        "readonlychecked": false,
+        "workspacearia": "NetLab interactive topology builder workspace"
     }
 }}
 <div class="tiny-netlab-dialog">
+    <div class="alert alert-danger d-none tiny-netlab-error" role="alert"></div>
     <div class="mb-2 form-check">
-        <input type="checkbox" class="form-check-input" id="tiny-netlab-readonly">
+        <input type="checkbox" class="form-check-input" id="tiny-netlab-readonly"{{#readonlychecked}} checked{{/readonlychecked}}>
         <label class="form-check-label" for="tiny-netlab-readonly">{{readonlylabel}}</label>
     </div>
-    <div class="tiny-netlab-builder-mount"></div>
+    <div class="tiny-netlab-builder-mount" role="region" aria-label="{{workspacearia}}"></div>
 </div>
