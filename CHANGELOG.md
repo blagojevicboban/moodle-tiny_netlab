@@ -1,5 +1,8 @@
 # Changelog — tiny_netlab
 
+## 0.4.4 - 2026-12-02 (stable)
+- Needs filter_netlab 0.4.4: 30 presets and the right-click menu in the topology builder.
+
 ## 0.4.2 - 2026-12-02 (stable)
 - Requires `filter_netlab` 0.4.2, which fixes the loading of the workspace in Moodle.
 
