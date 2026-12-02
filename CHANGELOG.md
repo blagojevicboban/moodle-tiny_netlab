@@ -1,5 +1,8 @@
 # Changelog — tiny_netlab
 
+## 0.4.2 - 2026-12-02 (stable)
+- Requires `filter_netlab` 0.4.2, which fixes the loading of the workspace in Moodle.
+
 ## 0.4.1 - 2026-12-02 (stable)
 - The topology dialog loads the translated workspace texts of `filter_netlab` 0.4.1 before it builds the workspace; requires `filter_netlab` 0.4.1.
 
