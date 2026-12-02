@@ -1,22 +1,56 @@
-<p>Embed and edit interactive <strong>NetLab</strong> computer network topologies directly inside Moodle's TinyMCE editor — zero student installation required.</p>
-<p><strong>Live demo:</strong> <a href="https://demo.codelabedu.com">https://demo.codelabedu.com</a></p>
-<p><strong>What's New in v0.4.0</strong></p>
-<ul>
-<li><strong>Custom SVG icon:</strong> Dedicated network icon registered in TinyMCE toolbar and Insert menu.</li>
-<li><strong>Double-click editing:</strong> Double-click any embedded NetLab topology in TinyMCE to modify devices, cables, configs, or read-only mode.</li>
-<li><strong>Capability control:</strong> Controlled by <code>tiny/netlab:viewplugin</code> (teachers and managers by default; hidden from students).</li>
-<li><strong>Security and localization:</strong> Full HTML attribute escaping, 512 KB topology size limit, and complete English, Serbian Latin, and Serbian Cyrillic strings.</li>
-</ul>
-<p><strong>Key Features</strong></p>
-<ul>
-<li><strong>22 CCNA presets:</strong> Insert ready-to-use labs covering VLANs, Router-on-a-Stick, STP, OSPF, EIGRP, RIPv2, eBGP, NAT/PAT, ACLs, DHCP/DNS/HTTP, IPv6, Wi-Fi, HSRP, EtherChannel, Port Security, GRE, and Packet Sniffer.</li>
-<li><strong>Read-only simulation mode:</strong> Optionally lock topology edits for students so they focus on CLI configuration and packet simulation.</li>
-</ul>
-<p><strong>The NetLab Plugin Family</strong></p>
-<ul>
-<li><strong>NetLab Network Simulator Filter</strong> (<code>filter_netlab</code>) — Core simulator engine, IOS CLI, and workspace.</li>
-<li><strong>Tiny NetLab Network Simulator</strong> (<code>tiny_netlab</code>, this plugin) — TinyMCE editor integration.</li>
-<li><strong>NetLab Network Simulation Question Type</strong> (<code>qtype_netlab</code>) — Auto-graded network lab questions.</li>
-</ul>
-<p><strong>Requirements</strong></p>
-<p>Moodle 4.5 to 5.3, PHP 8.2+, and <code>filter_netlab</code> installed and enabled. Note: Moodle's HTML cleaner strips <code>data-*</code> attributes in untrusted student forum posts; embed topologies in teacher-authored activities (Pages, Books, Labels, Assignments, Quizzes).</p>
+<div>
+  <p><strong>NetLab for TinyMCE: Insert Network Topologies</strong></p>
+  <p><em>Build a network topology in a dialog and insert it into any Moodle text: students then configure and test it in the page.</em></p>
+  <div>
+    <a href="https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml" target="_blank" rel="noreferrer noopener"><img src="https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml/badge.svg" alt="Moodle Plugin CI"></a>
+    <a href="https://moodle.org" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg" alt="Moodle 4.5 to 5.3"></a>
+    <a href="https://github.com/blagojevicboban/moodle-tiny_netlab" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License GPL v3"></a>
+  </div>
+
+  <p><strong>Live demo:</strong> try NetLab on <a href="https://demo.codelabedu.com" target="_blank" rel="noreferrer noopener">demo.codelabedu.com</a> as a guest. Sign in with <strong>teacher</strong> or <strong>student</strong> (password <strong>Demo-2026</strong>) to edit pages and take the quizzes. The same demo has the CodeLab, Algorithm and AISim plugins. Reset nightly. More about the whole family: <a href="https://codelabedu.com" target="_blank" rel="noreferrer noopener">codelabedu.com</a>.</p>
+
+  <hr>
+  <p><strong>What's New in v0.4.1</strong></p>
+  <ul>
+    <li><strong>Translated workspace:</strong> the dialog uses the translated texts of the NetLab filter 0.4.1, in English, Serbian Latin and Serbian Cyrillic.</li>
+    <li><strong>Own icon:</strong> a network icon in the toolbar and the Insert menu.</li>
+    <li><strong>Edit again:</strong> double-click an inserted topology to change devices, cables, settings or read-only mode.</li>
+    <li><strong>Who can use it:</strong> the capability <code>tiny/netlab:viewplugin</code> gives the button to teachers and managers; students do not see it.</li>
+    <li><strong>Safer and translated:</strong> attributes are escaped, a topology is limited to 512 KB, and all texts are language strings in English, Serbian Latin and Serbian Cyrillic.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Core features</strong></p>
+  <ul>
+    <li><strong>Button and menu item:</strong> a NetLab button in the editor toolbar and an entry in the Insert menu.</li>
+    <li><strong>Topology builder:</strong> the same workspace students see, with the device models, the port picker and the 22 ready labs.</li>
+    <li><strong>Read-only mode:</strong> lock the topology so that students only configure the devices and run the simulation.</li>
+    <li><strong>Labels:</strong> the dialog and the workspace have labels for screen readers.</li>
+  </ul>
+
+  <hr>
+  <p><strong>The NetLab plugins</strong></p>
+  <ul>
+    <li><strong><a href="https://marketplace.moodle.com/plugins/filter_netlab" target="_blank" rel="noreferrer noopener">NetLab Viewer</a></strong>: runs the simulator in pages, books and quiz text.</li>
+    <li><strong><a href="https://marketplace.moodle.com/plugins/tiny_netlab" target="_blank" rel="noreferrer noopener">NetLab for TinyMCE</a></strong> (this plugin): inserts and edits topologies in the editor.</li>
+    <li><strong><a href="https://marketplace.moodle.com/plugins/qtype_netlab" target="_blank" rel="noreferrer noopener">NetLab question type</a></strong>: network lab questions graded with tests.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Requirements</strong></p>
+  <ul>
+    <li><strong>Moodle:</strong> 4.5 LTS to 5.3, PHP 8.2 or newer.</li>
+    <li><strong>NetLab Viewer:</strong> <code>filter_netlab</code> must be installed and enabled.</li>
+    <li><strong>Forums:</strong> the Moodle HTML cleaner removes data attributes from untrusted posts, so use pages, books, labels, assignments and quizzes written by teachers.</li>
+    <li><strong>No server needed:</strong> the simulator runs in the browser of the student.</li>
+  </ul>
+
+  <hr>
+  <p><strong>Privacy</strong></p>
+  <p>The plugin stores no personal data. Implements the Moodle Privacy API.</p>
+
+  <hr>
+  <p>Developed by <strong>Boban Blagojevi&#263;</strong>. Languages: en, sr_lt, sr_cr.<br>
+    Source and issues: <a href="https://github.com/blagojevicboban/moodle-tiny_netlab" target="_blank" rel="noreferrer noopener">github.com/blagojevicboban/moodle-tiny_netlab</a><br>
+    Licensed under the GNU GPL v3 or later.</p>
+</div>

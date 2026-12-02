@@ -1,5 +1,8 @@
 # Changelog — tiny_netlab
 
+## 0.4.1 - 2026-12-02 (stable)
+- The topology dialog loads the translated workspace texts of `filter_netlab` 0.4.1 before it builds the workspace; requires `filter_netlab` 0.4.1.
+
 ## 0.4.0 - 2026-12-02 (stable)
 - Registered custom SVG toolbar icon (`pix/icon.svg` + `editor.ui.registry.addIcon`).
 - Moved all UI strings (button tooltip, menu item, placeholder, error messages, ARIA labels) into `lang/en`, `lang/sr_lt`, and `lang/sr_cr`.

@@ -26,6 +26,7 @@ import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
 import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
+import {load as loadWorkspaceStrings} from 'filter_netlab/langload';
 import {component} from './common';
 import {MAX_TOPOLOGY_BYTES, buildEmbedHtml, parseEmbedAttributes} from './embed';
 
@@ -82,7 +83,7 @@ export async function openDialog(editor, existingNode = null) {
     modal.setSaveButtonText(saveLabel);
 
     let workspace = null;
-    modal.getRoot().on(ModalEvents.shown, () => {
+    modal.getRoot().on(ModalEvents.shown, async() => {
         const bodyEl = modal.getBody()[0];
         const mount = bodyEl?.querySelector('.tiny-netlab-builder-mount');
         if (!mount) {
@@ -92,6 +93,7 @@ export async function openDialog(editor, existingNode = null) {
             return;
         }
         try {
+            await loadWorkspaceStrings();
             const wsOpts = existing.topology
                 ? {topology: existing.topology, showPresets: true}
                 : {preset: 'router_on_a_stick', showPresets: true};
