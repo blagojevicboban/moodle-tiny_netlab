@@ -33,3 +33,4 @@ $plugin->release      = '0.1.0';
 $plugin->dependencies = ['filter_netlab' => 2026120200];
 $plugin->source       = 'https://github.com/blagojevicboban/moodle-tiny_netlab';
 $plugin->tracker      = 'https://github.com/blagojevicboban/moodle-tiny_netlab/issues';
+$plugin->documentation = 'https://github.com/blagojevicboban/moodle-tiny_netlab/blob/main/docs/TEACHER_GUIDE.md';
