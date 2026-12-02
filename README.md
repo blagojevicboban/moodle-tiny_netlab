@@ -9,6 +9,8 @@ TinyMCE editor plugin for embedding and editing interactive **NetLab** computer 
 
 **Live demo:** https://demo.codelabedu.com
 
+![NetLab for Moodle interactive demo](docs/screenshots/hero.gif)
+
 ## Features
 
 | Feature | Description |
