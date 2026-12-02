@@ -22,6 +22,14 @@ TinyMCE editor plugin for embedding and editing interactive **NetLab** computer 
 | Safe Serialization | Escapes all 5 HTML attribute special characters and enforces a 512 KB topology size limit |
 | Localization | English, Serbian Latin (`sr_lt`), and Serbian Cyrillic (`sr_cr`) |
 
+## Screenshots
+
+| Visual Topology Workspace | Router Config & Interfaces |
+|---|---|
+| ![NetLab workspace](docs/screenshots/01-workspace-ospf.png) | ![Router configuration](docs/screenshots/02-router-config.png) |
+
+![Physical Hardware Modules](docs/screenshots/03-router-physical-modules.png)
+
 ## Requirements & Installation
 
 - Moodle 4.5 to 5.3, PHP 8.2+
