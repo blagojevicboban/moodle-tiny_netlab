@@ -1,4 +1,4 @@
-# Tiny NetLab Network Simulator (`tiny_netlab`)
+# NetLab for TinyMCE (`tiny_netlab`)
 
 [![Moodle Plugin CI](https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml/badge.svg)](https://github.com/blagojevicboban/moodle-tiny_netlab/actions/workflows/ci.yml)
 ![Moodle 4.5 - 5.3](https://img.shields.io/badge/Moodle-4.5%20--%205.3-orange)
