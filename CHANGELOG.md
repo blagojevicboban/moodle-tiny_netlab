@@ -1,5 +1,8 @@
 # Changelog — tiny_netlab
 
+## 0.4.5 - 2026-12-05 (stable)
+- The embed in the editor is shown as a card with a header, as in CodeLab.
+
 ## 0.4.4 - 2026-12-02 (stable)
 - Needs filter_netlab 0.4.4: 30 presets and the right-click menu in the topology builder.
 
