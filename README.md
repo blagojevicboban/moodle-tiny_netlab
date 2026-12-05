@@ -15,7 +15,7 @@ TinyMCE editor plugin for embedding and editing interactive **NetLab** computer 
 
 | Feature | Description |
 |---|---|
-| Visual Topology Builder | Opens the full NetLab workspace modal inside TinyMCE with all 30 CCNA presets |
+| Visual Topology Builder | Opens the full NetLab workspace modal inside TinyMCE with all 69 presets |
 | Double-click Editing | Double-click any existing `.netlab-embed` placeholder in TinyMCE to edit its topology or read-only mode |
 | Read-only Lock | Option to lock topology editing for students (simulation & CLI exploration only) |
 | Capability Gating | Controlled by `tiny/netlab:viewplugin` (enabled for teachers/managers, hidden from students by default) |
@@ -42,7 +42,7 @@ Moodle's HTML purifier strips `data-*` attributes from content authored without 
 
 ## The NetLab Plugin Family
 
-- [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab) — Client-side network simulator engine, IOS CLI, 30 CCNA presets, and grading engine.
+- [filter_netlab](https://github.com/blagojevicboban/moodle-filter_netlab) — Client-side network simulator engine, IOS CLI, 69 presets, and grading engine.
 - **tiny_netlab** (this plugin) — TinyMCE toolbar/menu integration for inserting and editing NetLab topologies.
 - [qtype_netlab](https://github.com/blagojevicboban/moodle-qtype_netlab) — Auto-graded network lab question type with server-side verification and visual test builder.
 

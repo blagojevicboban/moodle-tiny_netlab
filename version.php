@@ -25,12 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'tiny_netlab';
-$plugin->version      = 2026120501;
+$plugin->version      = 2026120502;
 $plugin->requires     = 2024100700; // Moodle 4.5.
 $plugin->supported    = [405, 503];
 $plugin->maturity     = MATURITY_STABLE;
-$plugin->release      = '0.4.6';
-$plugin->dependencies = ['filter_netlab' => 2026120207];
+$plugin->release      = '0.5.0';
+$plugin->dependencies = ['filter_netlab' => 2026120502];
 $plugin->source       = 'https://github.com/blagojevicboban/moodle-tiny_netlab';
 $plugin->tracker      = 'https://github.com/blagojevicboban/moodle-tiny_netlab/issues';
 $plugin->documentation = 'https://github.com/blagojevicboban/moodle-tiny_netlab/blob/main/docs/TEACHER_GUIDE.md';

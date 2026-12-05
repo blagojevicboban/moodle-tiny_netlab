@@ -73,7 +73,7 @@ jobs:
 
       - name: Install moodle-plugin-ci
         run: |
-          moodle-plugin-ci add-plugin --clone https://github.com/blagojevicboban/moodle-filter_netlab.git --branch v0.4.0
+          moodle-plugin-ci add-plugin --clone https://github.com/blagojevicboban/moodle-filter_netlab.git --branch v0.5.0
           moodle-plugin-ci install --plugin ./plugin --db-host=127.0.0.1
         env:
           DB: ${{ matrix.database }}
