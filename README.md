@@ -48,6 +48,15 @@ Moodle's HTML purifier strips `data-*` attributes from content authored without 
 - **tiny_netlab** (this plugin) — TinyMCE toolbar/menu integration for inserting and editing NetLab topologies.
 - [qtype_netlab](https://github.com/blagojevicboban/moodle-qtype_netlab) — Auto-graded network lab question type with server-side verification and visual test builder.
 
+## Support the project
+
+This plugin is free and open source, and every feature in it stays free. If it is useful in your teaching, you can support its development:
+
+- [Sponsor on GitHub](https://github.com/sponsors/blagojevicboban)
+- [Donate via PayPal](https://paypal.me/blagojevicboban)
+
+A donation is voluntary. It does not unlock features or buy support. Bug reports and ideas are just as welcome in the issue tracker of this repository.
+
 ## License
 
 GNU GPL v3 or later. Copyright 2026 Boban Blagojević.
