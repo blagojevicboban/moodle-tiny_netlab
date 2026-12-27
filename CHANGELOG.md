@@ -1,5 +1,9 @@
 # Changelog — tiny_netlab
 
+## 0.5.1 - 2026-12-27 (stable)
+- Imports `filter_netlab/ui/workspace-lazy` directly for faster site-wide page loads; requires `filter_netlab` 0.22.0.
+- Updated CI workflow to track `filter_netlab` main branch and updated plugin family description.
+
 ## 0.5.0 - 2026-12-05 (stable)
 - Needs filter_netlab 0.5.0: the topology builder has 69 presets grouped by subject, with the cabling, services, virtualization and security tools.
 

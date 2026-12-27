@@ -25,7 +25,7 @@ import ModalSaveCancel from 'core/modal_save_cancel';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
-import {NetLabWorkspace} from 'filter_netlab/ui/workspace';
+import {NetLabWorkspace} from 'filter_netlab/ui/workspace-lazy';
 import {load as loadWorkspaceStrings} from 'filter_netlab/langload';
 import {component} from './common';
 import {MAX_TOPOLOGY_BYTES, buildEmbedHtml, parseEmbedAttributes} from './embed';
